@@ -1,5 +1,6 @@
 const customerModel = require("../models/customer.model")
 const roomModel = require("../models/room.model.js")
+const {sendEmailToCustomer} = require("../servive/email.service.js")
 
 
 async function addCustomer(req,res){
@@ -65,6 +66,8 @@ async function addCustomer(req,res){
             newCustomer
     
         })
+
+        await sendEmailToCustomer(newCustomer.email,newCustomer.name)
     } catch (error) {
 
         console.log("Error in customer controller",error)
@@ -250,6 +253,8 @@ async function deleteCustomer(req,res){
 
 
 }
+
+
 
 
 
