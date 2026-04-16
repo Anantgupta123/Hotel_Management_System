@@ -7,7 +7,7 @@ async function addCustomer(req,res){
 
 
     try {
-        let {name , age , gender , phone , deposite , days , roomType,check} = req.body;
+        let {name , age , gender , phone , deposite , days , roomType,check,email} = req.body;
 
         if(check === "CheckOut"){
             return res.status(400).json({
@@ -51,7 +51,8 @@ async function addCustomer(req,res){
             days,
             roomType,
             room:findRoom._id,
-            check
+            check,
+            email
             
         })
 

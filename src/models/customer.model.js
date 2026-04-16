@@ -41,6 +41,10 @@ const customerSchema = new mongoose.Schema({
         type:String,
         enum:["CheckIn","CheckOut"],
         default:"CheckIn"
+    },
+    email:{
+        type:String,
+        
     }
 
 })
